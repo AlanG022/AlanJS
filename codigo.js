@@ -1,104 +1,130 @@
-
-// El ARRAY
+// SERVICIOS
 const servicios = [
-    { nombre: "Landing Page", precio: 150000 },
-    { nombre: "Sitio Web Corporativo", precio: 300000 },
-    { nombre: "E-commerce", precio: 500000 },
-    { nombre: "Mantenimiento mensual", precio: 80000 }
-];
+{nombre:"Landing Page",precio:150000},
+{nombre:"Sitio Web Corporativo",precio:300000},
+{nombre:"E-commerce",precio:500000},
+{nombre:"Mantenimiento mensual",precio:80000}
+]
 
-let totalPresupuesto = 0;
+// CARRITO
+let carrito = JSON.parse(localStorage.getItem("carrito")) || []
+
+// DOM
+const selectServicio = document.getElementById("servicio")
+const cantidadInput = document.getElementById("cantidad")
+const botonAgregar = document.getElementById("agregar")
+const botonCalcular = document.getElementById("calcular")
+const botonVaciar = document.getElementById("vaciar")
+
+const listaServicios = document.getElementById("listaServicios")
+const totalHTML = document.getElementById("total")
 
 
-// Mostrara los servicios
-function mostrarServicios() {
-    let mensaje = "Servicios disponibles:\n\n";
+// AGREGAR SERVICIO
+function agregarServicio(){
 
-    for (let i = 0; i < servicios.length; i++) {
-        mensaje += (i + 1) + ". " +
-                    servicios[i].nombre +
-                    " - $" +
-                    servicios[i].precio + "\n";
-    }
+let precio = parseInt(selectServicio.value)
 
-    alert(mensaje);
-    console.log(mensaje);
+let nombre = selectServicio.options[selectServicio.selectedIndex].text
+
+let cantidad = parseInt(cantidadInput.value)
+
+let subtotal = precio * cantidad
+
+let servicio = {
+id:Date.now(),
+nombre,
+precio,
+cantidad,
+subtotal
+}
+
+carrito.push(servicio)
+
+guardarStorage()
+
+mostrarServicios()
+
 }
 
 
-// funcion de seleccion de servicio
-function seleccionarServicio() {
+// MOSTRAR SERVICIOS
+function mostrarServicios(){
 
-    let opcion = prompt(
-        "Ingrese el número del servicio que desea contratar:\n" +
-        "1 - Landing Page\n" +
-        "2 - Sitio Web Corporativo\n" +
-        "3 - E-commerce\n" +
-        "4 - Mantenimiento mensual"
-    );
+listaServicios.innerHTML=""
 
-    if (opcion === null) {
-        return;
-    }
+carrito.forEach(servicio=>{
 
-    opcion = parseInt(opcion);
+let li=document.createElement("li")
 
-    if (isNaN(opcion) || opcion < 1 || opcion > servicios.length) {
-        alert("Opción inválida.");
-        return;
-    }
+li.innerHTML=`
+<span>
+${servicio.nombre} | Cantidad: ${servicio.cantidad} | $${servicio.subtotal}
+</span>
 
-    let cantidad = prompt("Ingrese la cantidad:");
+<button class="eliminar" onclick="eliminarServicio(${servicio.id})">
+Eliminar
+</button>
+`
 
-    if (cantidad === null) {
-        return;
-    }
+listaServicios.appendChild(li)
 
-    cantidad = parseInt(cantidad);
+})
 
-    if (isNaN(cantidad) || cantidad <= 0) {
-        alert("Cantidad inválida.");
-        return;
-    }
-
-    let servicioElegido = servicios[opcion - 1];
-    let subtotal = servicioElegido.precio * cantidad;
-
-    totalPresupuesto += subtotal;
-
-    alert(
-        "Servicio agregado:\n\n" +
-        servicioElegido.nombre + "\n" +
-        "Cantidad: " + cantidad + "\n" +
-        "Subtotal: $" + subtotal
-    );
-
-    console.log("Agregado:", servicioElegido.nombre);
 }
 
 
-// .. mostrara el presupuesto
-function mostrarTotal() {
-    alert("Presupuesto total: $" + totalPresupuesto);
-    console.log("Total final:", totalPresupuesto);
+// ELIMINAR SERVICIO
+function eliminarServicio(id){
+
+carrito = carrito.filter(servicio => servicio.id !== id)
+
+guardarStorage()
+
+mostrarServicios()
+
 }
 
-// .. esta es la Funcion 
-function iniciarSimulador() {
 
-    totalPresupuesto = 0;
+// CALCULAR TOTAL
+function calcularTotal(){
 
-    alert("Bienvenido al simulador de cotización");
+let total = carrito.reduce((acc,servicio)=> acc + servicio.subtotal ,0)
 
-    mostrarServicios();
+totalHTML.innerText="Total: $" + total
 
-    let continuar = true;
-
-    while (continuar) {
-        seleccionarServicio();
-        continuar = confirm("¿Desea agregar otro servicio?");
-    }
-
-    mostrarTotal();
 }
 
+
+// VACIAR CARRITO
+function vaciarCarrito(){
+
+carrito=[]
+
+guardarStorage()
+
+mostrarServicios()
+
+totalHTML.innerText=""
+
+}
+
+
+// LOCAL STORAGE
+function guardarStorage(){
+
+localStorage.setItem("carrito",JSON.stringify(carrito))
+
+}
+
+
+// EVENTOS
+botonAgregar.addEventListener("click",agregarServicio)
+
+botonCalcular.addEventListener("click",calcularTotal)
+
+botonVaciar.addEventListener("click",vaciarCarrito)
+
+
+// CARGAR SI HAY DATOS
+mostrarServicios()

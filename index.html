@@ -1,41 +1,69 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alan Gutierrez | Desarrollador Web</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="shortcut icon" href="/image/logoweb.avif" type="image/x-icon">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Alan Gutierrez | Desarrollador Web</title>
+
+<link rel="stylesheet" href="styles.css">
 
 </head>
+
 <body>
 
-    <header>
-        <h1>Alan Gutierrez</h1>
-        <h2>Desarrollador Web Frontend</h2>
-    </header>
+<header>
+<h1>Alan Gutierrez</h1>
+<h2>Desarrollador Web Full Stack</h2>
+</header>
 
-    <main>
-        <section class="card">
-            <h3>Simulador de Cotización</h3>
-            <p>
-                Haga su simulacion de nuestro cotizador de servicios de desarrollo web 
-                y obtenga su presupuesto final
-            </p>
+<main>
 
-            <p>
-                La interacion va hacer por JavaScript 
-                y cuadros de diálogo (Prompt, Confirm y Alert).
-            </p>
+<section class="card">
 
-            <button onclick="iniciarSimulador()">Iniciar Simulador</button>
-        </section>
-    </main>
+<h3>Simulador de Cotización</h3>
 
-    <footer>
-        <p>© 2026 - Alan Gutierrez</p>
-    </footer>
+<p>Selecciona un servicio y calcula tu presupuesto.</p>
 
-    <script src="codigo.js"></script>
+<label>Servicio</label>
+
+<select id="servicio">
+<option value="150000">Landing Page - $150000</option>
+<option value="300000">Sitio Web Corporativo - $300000</option>
+<option value="500000">E-commerce - $500000</option>
+<option value="80000">Mantenimiento mensual - $80000</option>
+</select>
+
+<label>Cantidad</label>
+
+<input type="number" id="cantidad" min="1" value="1">
+
+<div class="botones">
+
+<button id="agregar">Agregar servicio</button>
+
+<button id="calcular">Calcular total</button>
+
+<button id="vaciar">Vaciar carrito</button>
+
+</div>
+
+<h4>Servicios agregados</h4>
+
+<ul id="listaServicios"></ul>
+
+<h3 id="total"></h3>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 - Alan Gutierrez</p>
+</footer>
+
+<script src="codigo.js"></script>
+
 </body>
 </html>
